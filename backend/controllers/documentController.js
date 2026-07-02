@@ -4,7 +4,7 @@ const jsonDb = require('../utils/jsonDb');
 const { processPdf } = require('../services/pdfProcessor');
 const { processDocx } = require('../services/docxProcessor');
 const { processTxt } = require('../services/txtProcessor');
-const { getEmbedding, getBatchEmbeddings } = require('../services/geminiService');
+const { getEmbedding, getBatchEmbeddings } = require('../services/hfService');
 const { saveEmbeddings, deleteEmbeddings } = require('../services/vectorStoreService');
 
 // Batch processing helper using Gemini batch API to respect rate limits

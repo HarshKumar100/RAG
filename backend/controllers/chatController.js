@@ -1,5 +1,5 @@
 const jsonDb = require('../utils/jsonDb');
-const { getEmbedding, generateAnswerStream } = require('../services/geminiService');
+const { getEmbedding, generateAnswerStream } = require('../services/hfService');
 const { searchSimilarity } = require('../services/vectorStoreService');
 
 // @desc    Query the RAG engine and stream responses
@@ -135,15 +135,13 @@ const queryRAG = async (req, res) => {
       citations
     })}\n\n`);
 
-    // 9. Call Gemini Stream
-    const geminiStream = await generateAnswerStream(retrievedChunksText, question);
+    // 9. Call HuggingFace LLM Stream (async generator yielding plain token strings)
+    const hfStream = generateAnswerStream(retrievedChunksText, question);
     let fullResponseText = '';
 
-    for await (const chunk of geminiStream) {
-      const chunkText = chunk.text();
-      fullResponseText += chunkText;
-      
-      res.write(`data: ${JSON.stringify({ type: 'token', text: chunkText })}\n\n`);
+    for await (const token of hfStream) {
+      fullResponseText += token;
+      res.write(`data: ${JSON.stringify({ type: 'token', text: token })}\n\n`);
     }
 
     // 10. Save Assistant message in database

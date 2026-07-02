@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "_id": "b13nwbjlumr3tt3ou",
+    "createdAt": "2026-07-02T18:16:38.382Z",
+    "user": "ocwiovyr7mr2dqh2q",
+    "originalName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+    "filename": "1783016195783_Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+    "path": "C:\\Users\\hk102\\OneDrive\\Desktop\\RAG\\backend\\uploads\\ocwiovyr7mr2dqh2q\\1783016195783_Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+    "fileType": "pdf",
+    "fileSize": 2761501,
+    "tags": []
+  },
+  {
+    "_id": "g5ufha4y6mr3tvx36",
+    "createdAt": "2026-07-02T18:18:49.794Z",
+    "user": "ocwiovyr7mr2dqh2q",
+    "originalName": "Harsh Kumar Resume.pdf",
+    "filename": "1783016329658_Harsh_Kumar_Resume.pdf",
+    "path": "C:\\Users\\hk102\\OneDrive\\Desktop\\RAG\\backend\\uploads\\ocwiovyr7mr2dqh2q\\1783016329658_Harsh_Kumar_Resume.pdf",
+    "fileType": "pdf",
+    "fileSize": 81217,
+    "tags": []
+  }
+]

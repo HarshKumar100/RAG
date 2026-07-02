@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+PyJWT==2.8.0
+bcrypt==4.1.2
+python-dotenv
+huggingface-hub>=0.23.0
+pypdf
+python-docx
+sse-starlette
+numpy

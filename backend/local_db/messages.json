@@ -13,5 +13,311 @@
     "sender": "assistant",
     "text": "I could not find this information in the uploaded documents because no documents have been uploaded yet.",
     "citations": []
+  },
+  {
+    "_id": "connl0503mr3tviig",
+    "createdAt": "2026-07-02T18:18:30.904Z",
+    "conversation": "amcnmczbhmr3tvgzm",
+    "sender": "user",
+    "text": "Like which interpretation rule is used by judge"
+  },
+  {
+    "_id": "n0ieligugmr3tviik",
+    "createdAt": "2026-07-02T18:18:30.908Z",
+    "conversation": "amcnmczbhmr3tvgzm",
+    "sender": "assistant",
+    "text": "I could not find this information in the uploaded documents because no documents have been uploaded yet.",
+    "citations": []
+  },
+  {
+    "_id": "enesn8i0wmr3tvre7",
+    "createdAt": "2026-07-02T18:18:42.415Z",
+    "conversation": "amcnmczbhmr3tvgzm",
+    "sender": "user",
+    "text": "which interpretation rule is used by judge"
+  },
+  {
+    "_id": "zft04hn0cmr3tvreb",
+    "createdAt": "2026-07-02T18:18:42.419Z",
+    "conversation": "amcnmczbhmr3tvgzm",
+    "sender": "assistant",
+    "text": "I could not find this information in the uploaded documents because no documents have been uploaded yet.",
+    "citations": []
+  },
+  {
+    "_id": "xs5fm48mgmr3twhrl",
+    "createdAt": "2026-07-02T18:19:16.593Z",
+    "conversation": "5l34kzgl5mr3twhdt",
+    "sender": "user",
+    "text": "tell me about harsh"
+  },
+  {
+    "_id": "t8z4s7ylzmr3twk1o",
+    "createdAt": "2026-07-02T18:19:19.548Z",
+    "conversation": "5l34kzgl5mr3twhdt",
+    "sender": "assistant",
+    "text": "Harsh Kumar is a Computer Science undergraduate at Bennett University, specializing in Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, and Full-Stack Development. As stated in the \"PROFESSIONAL SUMMARY\", he is \"experienced building end-to-end AI/ML products\" and has skills in languages such as Python, C++, JavaScript, SQL, HTML, and CSS. He is also the co-founder of Judikit, a LegalTech platform.",
+    "citations": [
+      {
+        "docId": "g5ufha4y6mr3tvx36",
+        "docName": "Harsh Kumar Resume.pdf",
+        "page": "1",
+        "snippet": "HARSH KUMAR\nhk102004@gmail.com| +91-7303718981| Delhi, India\nLinkedIn| GitHub\nPROFESSIONAL SUMMARY\nComputer Science undergraduate at Bennett University specializing in Machine Learning, Deep Learning,..."
+      },
+      {
+        "docId": "g5ufha4y6mr3tvx36",
+        "docName": "Harsh Kumar Resume.pdf",
+        "page": "1",
+        "snippet": "ument intelligence using LangChain, Gemini API, semantic search, and automated case summaries.\n– Designed scalable RESTful APIs and MongoDB schemas in Node.js/Express.js for secure lawyer discovery an..."
+      },
+      {
+        "docId": "g5ufha4y6mr3tvx36",
+        "docName": "Harsh Kumar Resume.pdf",
+        "page": "1",
+        "snippet": "rd University, Coursera\n– Deep Learning Specialization - DeepLearning.AI"
+      },
+      {
+        "docId": "g5ufha4y6mr3tvx36",
+        "docName": "Harsh Kumar Resume.pdf",
+        "page": "1",
+        "snippet": "LLS\nLanguages: Python, C++, JavaScript, SQL, HTML, CSS\nAI/ML: PyTorch, TensorFlow, Scikit-learn, LangChain, LangGraph, OpenCV, NLTK, Hugging Face, BERT, LLMs, RAG,\nVector Databases, Prompt Engineering..."
+      },
+      {
+        "docId": "g5ufha4y6mr3tvx36",
+        "docName": "Harsh Kumar Resume.pdf",
+        "page": "1",
+        "snippet": " Stack: PyTorch, FastAPI, Scikit-learn, NLTK, React.js, Node.js, MongoDB, JWT\nSaveLife: Real-Time Accident Detection System| GitHub\n– Engineered AI emergency response system using MERN Stack and FastA..."
+      }
+    ]
+  },
+  {
+    "_id": "wkjh2h8jtmr3tzvpf",
+    "createdAt": "2026-07-02T18:21:54.627Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "user",
+    "text": "Who was the petitioner in the Kesavananda Bharati case?"
+  },
+  {
+    "_id": "fsxu6onxmmr3tzwcx",
+    "createdAt": "2026-07-02T18:21:55.473Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "assistant",
+    "text": "The petitioner in the Kesavananda Bharati case was \"Kesavananda Bharati Sripadagalvaru and Ors.\" as stated in the text: \n\"PETITIONER: Kesavananda Bharati Sripadagalvaru and Ors\" (Chunk 3).",
+    "citations": [
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "514",
+        "snippet": "inghe's case does not furnish any material assistance to the stand\ntaken on behalf of the petitioners.\nKesavananda Bharati Sripadagalvaru ... vs State Of Kerala And Anr on 24 April, 1973\nIndian Kanoon..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "471",
+        "snippet": "on behalf of the petitioners, is that\nKesavananda Bharati Sripadagalvaru ... vs State Of Kerala And Anr on 24 April, 1973\nIndian Kanoon - http://indiankanoon.org/doc/257876/471"
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "1",
+        "snippet": "Kesavananda Bharati Sripadagalvaru ... vs State Of Kerala And\nAnr on 24 April, 1973\nEquivalent citations: AIR 1973 SUPREME COURT 1461, 1973 4 SCC 225\nBench: S.M. Sikri, A.N. Grover, A.N. Ray, D.G. Pal..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "625",
+        "snippet": "he\ncounsel for the petitioners contends for, there would have been some explanation given by the\ndrafting Committee for such a change. Moreover, we have not been shown what authority the\ndrafting comm..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "2",
+        "snippet": "dditional grounds and for amendment of the writ\npetition on August 10, 1972 and issued notices to the Advocates-General to appear before this Court\nand take such part in the proceedings as they may be..."
+      }
+    ]
+  },
+  {
+    "_id": "lpbzwod1bmr3u4tf8",
+    "createdAt": "2026-07-02T18:25:44.948Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "user",
+    "text": "Who was the petitioner in the Kesavananda Bharati case? Against whom was the petition filed? In which year was the judgment delivered? Which constitutional amendments were challenged in this case? Under which article of the Constitution was the petition filed? Which state law originally led to the dispute? What was the main constitutional issue before the Supreme Court? What is Article 368 related to? What is meant by the amending power of Parliament? What was the significance of the Twenty-Ninth Amendment in this case?"
+  },
+  {
+    "_id": "npm202id7mr3u4ua8",
+    "createdAt": "2026-07-02T18:25:46.064Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "assistant",
+    "text": "1. Who was the petitioner in the Kesavananda Bharati case?\nThe petitioner was Kesavananda Bharati Sripadagalvaru.\n\n2. Against whom was the petition filed?\nThe petition was filed against the State of Kerala and Anr.\n\n3. In which year was the judgment delivered?\nThe judgment was delivered on 24 April, 1973.\n\n4. Which constitutional amendments were challenged in this case?\nThis information is not present in the provided context.\n\n5. Under which article of the Constitution was the petition filed?\nThis information is not present in the provided context.\n\n6. Which state law originally led to the dispute?\nThis information is not present in the provided context.\n\n7. What was the main constitutional issue before the Supreme Court?\nThis information is not present in the provided context, but it is related to the scope of Article 368.\n\n8. What is Article 368 related to?\nArticle 368 is related to the amending power of the Constitution, as seen in the text: \"the amending Article 368\".\n\n9. What is meant by the amending power of Parliament?\nThis information is not present in the provided context, but it is related to the power to amend the Constitution.\n\n10. What was the significance of the Twenty-Ninth Amendment in this case?\nThis information is not present in the provided context.",
+    "citations": [
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "109",
+        "snippet": " of Article 31-B was to prevent time-\nconsuming litigation, which held up implementation of urgent reforms. If a petition is filed in the\nHigh Court or a suit is filed in a subordinate court or a poin..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "282",
+        "snippet": "deleted from Article 50. Thereafter Amendment Act No. 22 of 1933 was passed\nabrogating right of appeal to the Privy Council.\n1043. The Judicial Committee in Moore case noticed that \"Mr. Wilfrid Greene..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "178",
+        "snippet": "s always reluctant to overrule its earlier decisions. There must be compelling\nreasons for overruling an earlier decision of this Court. As seen earlier, there are already conflicting\ndecisions as to ..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "624",
+        "snippet": "en rightly pointed out that the careful manner in which\nthe Constitution, and, particularly, the amending Article 368 was framed precludes\nthe possibility of a delibrate casus omissus so as to exclude..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "2",
+        "snippet": "dditional grounds and for amendment of the writ\npetition on August 10, 1972 and issued notices to the Advocates-General to appear before this Court\nand take such part in the proceedings as they may be..."
+      }
+    ]
+  },
+  {
+    "_id": "0jguambt3mr3u5w81",
+    "createdAt": "2026-07-02T18:26:35.233Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "user",
+    "text": "tell me the answers"
+  },
+  {
+    "_id": "9g2i2jrzwmr3u5wqt",
+    "createdAt": "2026-07-02T18:26:35.909Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "assistant",
+    "text": "There are no questions provided to answer. Please provide the questions you would like me to respond to based on the given context. I will answer accordingly.",
+    "citations": [
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "140",
+        "snippet": "p://indiankanoon.org/doc/257876/140"
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "292",
+        "snippet": "p://indiankanoon.org/doc/257876/292"
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "459",
+        "snippet": "59"
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "681",
+        "snippet": "n - http://indiankanoon.org/doc/257876/681"
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "280",
+        "snippet": "n - http://indiankanoon.org/doc/257876/280"
+      }
+    ]
+  },
+  {
+    "_id": "nuosyae02mr3u72l9",
+    "createdAt": "2026-07-02T18:27:30.141Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "user",
+    "text": "Like which interpretation rule is used by judge Ans- literal purposive  Aise short mein"
+  },
+  {
+    "_id": "n15r9i5q4mr3u74tc",
+    "createdAt": "2026-07-02T18:27:33.024Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "assistant",
+    "text": "The interpretation rule used by judges is not strictly literal, as stated: \"The words must construe are, generally speaking, mere vessels in which he can pour nearly anything he will.\" This suggests a more purposive approach. \n\nRelevant text: \"The words must construe are, generally speaking, mere vessels in which he can pour nearly anything he will.\" \n\nAnswer: Purposive.",
+    "citations": [
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "554",
+        "snippet": "provision of the Constitution. Chief Justice Marshall struck at the core of the matter when he said :\nUnited States v. Fisher, 2 Cranch 358, 386 U.S. Where the mind labours to discover the design of t..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "189",
+        "snippet": "burdened either by the writings of the various writers on other Constitutions or by\nthe decisions rendered on the basis of the provisions of the other Constittuions, though Counsel on\neither side spar..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "547",
+        "snippet": "ere may be rules for its interpretation which judges accept as binding but which are not\nprescribed in the Constitution. Effectively, therefore, it is the traditional judicial interpretation of\nthe Co..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "412",
+        "snippet": "1 Tindal,\nC.J. delivering the unanimous opinion of the Judges in the House of Lords in Warburton v.\nLoveland (1831) II Dow & Clark, 480 observed at page 500 \"No rule of construction can require that,\n..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "542",
+        "snippet": "rther, or to enlarge constructively those conditions\nand restrictions. In other words, in interpreting a Constitution, as Lord Loreburn said\nin the latter case, if the text is explicit, the text is co..."
+      }
+    ]
+  },
+  {
+    "_id": "n0m2c8f10mr3u7mvu",
+    "createdAt": "2026-07-02T18:27:56.442Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "user",
+    "text": "which interpretation rule is used by judge"
+  },
+  {
+    "_id": "i7034wtt3mr3u7pee",
+    "createdAt": "2026-07-02T18:27:59.702Z",
+    "conversation": "cdfocdnw8mr3tzuws",
+    "sender": "assistant",
+    "text": "The interpretation rule used by judges is the \"doctrine of absurdity\", as stated by Lord Greene, M.R.: \"although the absurdity or the non-absurdity of one conclusion as compared with another may be of assistance, and very often is of assistance, to the court in choosing between two possible meanings of ambiguous words...\" (Chunk 2). \n\nAdditionally, Chief Justice Marshall's statement is referenced: \"Where the mind labours to discover the design of the legislature, it seizes everything from which aid can be derived\" (Chunk 5), suggesting that judges consider all logically relevant information to ascertain the meaning of a provision.",
+    "citations": [
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "189",
+        "snippet": "burdened either by the writings of the various writers on other Constitutions or by\nthe decisions rendered on the basis of the provisions of the other Constittuions, though Counsel on\neither side spar..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "74",
+        "snippet": "wo interpretations, then they are not clear; and if\none interpretation leads to an absurdity, and the other does not, the Court will\nconclude that the legislature did not intend to lead to an absurdit..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "547",
+        "snippet": "ere may be rules for its interpretation which judges accept as binding but which are not\nprescribed in the Constitution. Effectively, therefore, it is the traditional judicial interpretation of\nthe Co..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "592",
+        "snippet": "decisions the character of precedents. Within such a legal system, courts are legislative organs in\nexactly the same sense as the organ which is called the legislator in the narrower and ordinary sens..."
+      },
+      {
+        "docId": "b13nwbjlumr3tt3ou",
+        "docName": "Kesavananda_Bharati_Sripadagalvaru_vs_State_Of_Kerala_And_Anr_on_24_April_1973.PDF",
+        "page": "554",
+        "snippet": "provision of the Constitution. Chief Justice Marshall struck at the core of the matter when he said :\nUnited States v. Fisher, 2 Cranch 358, 386 U.S. Where the mind labours to discover the design of t..."
+      }
+    ]
   }
 ]
