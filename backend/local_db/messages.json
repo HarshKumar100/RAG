@@ -1,0 +1,17 @@
+[
+  {
+    "_id": "1wpj2va61mr2fivci",
+    "createdAt": "2026-07-01T18:49:00.210Z",
+    "conversation": "5zowqncv2mr2fitt2",
+    "sender": "user",
+    "text": "Like which interpretation rule is used by judge Ans- literal purposive  Aise short mein"
+  },
+  {
+    "_id": "4j3a78408mr2fivcl",
+    "createdAt": "2026-07-01T18:49:00.213Z",
+    "conversation": "5zowqncv2mr2fitt2",
+    "sender": "assistant",
+    "text": "I could not find this information in the uploaded documents because no documents have been uploaded yet.",
+    "citations": []
+  }
+]

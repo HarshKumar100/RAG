@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "8igta0yrrmr2dpm9i",
+    "createdAt": "2026-07-01T17:58:15.798Z",
+    "name": "Local Counsel",
+    "email": "counsel@local.firm",
+    "password": "$2a$10$8IMYlHbrzp.iYw5BW/vH9.auK.9lbzmh3iBWCaKghzXlrttX3ThTS"
+  },
+  {
+    "_id": "ocwiovyr7mr2dqh2q",
+    "createdAt": "2026-07-01T17:58:55.730Z",
+    "name": "Harsh",
+    "email": "hk102004@gmail.com",
+    "password": "$2a$10$Y51BU2rnrbKT238ql9oDaeglldFEWVp4N.5wLoiVM3ztYGpbepcyC"
+  }
+]
