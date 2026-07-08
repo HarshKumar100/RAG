@@ -9,7 +9,8 @@ import {
   LogOut, 
   Menu, 
   X,
-  Scale
+  Scale,
+  Sparkles
 } from 'lucide-react';
 
 const DashboardLayout = ({ children }) => {
@@ -26,8 +27,10 @@ const DashboardLayout = ({ children }) => {
 
   const navItems = [
     { name: 'Dashboard', path: '/', icon: LayoutDashboard },
+    { name: 'Legal Insights', path: '/insights', icon: Scale },
     { name: 'Documents', path: '/documents', icon: FileText },
     { name: 'AI Assistant', path: '/chat', icon: MessageSquare },
+    { name: 'Important Documents', path: '/important-documents', icon: Sparkles },
   ];
 
   return (

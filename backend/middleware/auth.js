@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const jsonDb = require('../utils/jsonDb');
+const User = require('../models/User');
 
 const protect = async (req, res, next) => {
   let token;
@@ -15,15 +15,12 @@ const protect = async (req, res, next) => {
       // Verify token
       const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_legal_rag_token_key_123!');
 
-      // Get user from local JSON database
-      const user = await jsonDb.findById('users', decoded.id);
+      const user = await User.findById(decoded.id);
       if (!user) {
         return res.status(401).json({ success: false, message: 'Not authorized, user not found' });
       }
 
-      // Exclude password hash and attach user to request
-      const { password, ...userWithoutPassword } = user;
-      req.user = userWithoutPassword;
+      req.user = user;
 
       next();
     } catch (error) {

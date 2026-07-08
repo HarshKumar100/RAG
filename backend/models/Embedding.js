@@ -23,10 +23,17 @@ const EmbeddingSchema = new mongoose.Schema({
     type: String,
     default: 'N/A'
   },
+  embedding: {
+    type: [Number],
+    required: true,
+    select: false
+  },
   createdAt: {
     type: Date,
     default: Date.now
   }
 });
+
+EmbeddingSchema.index({ user: 1, document: 1 });
 
 module.exports = mongoose.model('Embedding', EmbeddingSchema);

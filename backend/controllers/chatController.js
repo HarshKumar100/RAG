@@ -1,4 +1,6 @@
-const jsonDb = require('../utils/jsonDb');
+const Document = require('../models/Document');
+const Conversation = require('../models/Conversation');
+const Message = require('../models/Message');
 const { getEmbedding, generateAnswerStream } = require('../services/hfService');
 const { searchSimilarity } = require('../services/vectorStoreService');
 
@@ -19,17 +21,17 @@ const queryRAG = async (req, res) => {
     let isNewConversation = false;
 
     if (conversationId) {
-      conversation = await jsonDb.findOne('conversations', { _id: conversationId, user: userId });
+      conversation = await Conversation.findOne({ _id: conversationId, user: userId });
       if (!conversation) {
         return res.status(404).json({ success: false, message: 'Conversation not found.' });
       }
     } else {
       // Create new conversation
       const title = question.length > 45 ? `${question.substring(0, 45)}...` : question;
-      conversation = await jsonDb.create('conversations', {
+      conversation = await Conversation.create({
         user: userId,
         title: title,
-        updatedAt: new Date().toISOString()
+        updatedAt: new Date()
       });
       isNewConversation = true;
     }
@@ -43,7 +45,7 @@ const queryRAG = async (req, res) => {
     // 4. If no documents have been processed, return grounded fallback answer via SSE
     if (topChunks.length === 0) {
       // Create User message
-      await jsonDb.create('messages', {
+      await Message.create({
         conversation: conversation._id,
         sender: 'user',
         text: question
@@ -72,7 +74,7 @@ const queryRAG = async (req, res) => {
       res.write(`data: ${JSON.stringify({ type: 'token', text: fallbackText })}\n\n`);
 
       // Create Assistant message
-      await jsonDb.create('messages', {
+      await Message.create({
         conversation: conversation._id,
         sender: 'assistant',
         text: fallbackText,
@@ -80,7 +82,7 @@ const queryRAG = async (req, res) => {
       });
 
       // Update conversation timestamp
-      await jsonDb.updateMany('conversations', { _id: conversation._id }, { $set: { updatedAt: new Date().toISOString() } });
+      await Conversation.updateOne({ _id: conversation._id }, { $set: { updatedAt: new Date() } });
 
       res.write(`data: ${JSON.stringify({ type: 'done' })}\n\n`);
       return res.end();
@@ -88,7 +90,7 @@ const queryRAG = async (req, res) => {
 
     // 5. Gather unique Document names for citations
     const docIds = [...new Set(topChunks.map(c => c.docId))];
-    const docs = await jsonDb.find('documents', { _id: { $in: docIds } });
+    const docs = await Document.find({ _id: { $in: docIds } }).select('originalName').lean();
     const docMap = {};
     docs.forEach(d => {
       docMap[d._id.toString()] = d.originalName;
@@ -112,7 +114,7 @@ const queryRAG = async (req, res) => {
     });
 
     // 7. Save User Message in local database
-    await jsonDb.create('messages', {
+    await Message.create({
       conversation: conversation._id,
       sender: 'user',
       text: question
@@ -145,7 +147,7 @@ const queryRAG = async (req, res) => {
     }
 
     // 10. Save Assistant message in database
-    await jsonDb.create('messages', {
+    await Message.create({
       conversation: conversation._id,
       sender: 'assistant',
       text: fullResponseText,
@@ -153,7 +155,7 @@ const queryRAG = async (req, res) => {
     });
 
     // Update conversation timestamp
-    await jsonDb.updateMany('conversations', { _id: conversation._id }, { $set: { updatedAt: new Date().toISOString() } });
+    await Conversation.updateOne({ _id: conversation._id }, { $set: { updatedAt: new Date() } });
 
     res.write(`data: ${JSON.stringify({ type: 'done' })}\n\n`);
     res.end();
@@ -178,14 +180,12 @@ const getChatHistory = async (req, res) => {
     const { conversationId } = req.query;
 
     if (conversationId) {
-      const conversation = await jsonDb.findOne('conversations', { _id: conversationId, user: userId });
+      const conversation = await Conversation.findOne({ _id: conversationId, user: userId }).lean();
       if (!conversation) {
         return res.status(404).json({ success: false, message: 'Conversation not found.' });
       }
 
-      const rawMessages = await jsonDb.find('messages', { conversation: conversationId });
-      // Sort messages in ascending order
-      const messages = rawMessages.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+      const messages = await Message.find({ conversation: conversationId }).sort({ createdAt: 1 }).lean();
 
       return res.status(200).json({
         success: true,
@@ -195,9 +195,7 @@ const getChatHistory = async (req, res) => {
         }
       });
     } else {
-      const rawConversations = await jsonDb.find('conversations', { user: userId });
-      // Sort conversations in descending order by updatedAt
-      const conversations = rawConversations.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+      const conversations = await Conversation.find({ user: userId }).sort({ updatedAt: -1 }).lean();
 
       return res.status(200).json({
         success: true,

@@ -206,7 +206,7 @@ const Documents = () => {
               <div className="flex justify-between text-xs font-semibold text-slate-400">
                 <span className="flex items-center gap-1">
                   <Loader2 className="w-3 h-3 animate-spin text-gold-500" />
-                  Extracting text & generating vectors...
+                  Extracting clauses, text & vectors...
                 </span>
                 <span>{uploadProgress}%</span>
               </div>
@@ -366,6 +366,7 @@ const Documents = () => {
                       <th className="px-6 py-4">Document Title</th>
                       <th className="px-6 py-4">Format</th>
                       <th className="px-6 py-4">Tags</th>
+                      <th className="px-6 py-4">Legal Insights</th>
                       <th className="px-6 py-4">File Size</th>
                       <th className="px-6 py-4">Uploaded</th>
                       <th className="px-6 py-4 text-right">Actions</th>
@@ -389,6 +390,34 @@ const Documents = () => {
                             ) : (
                               <span className="text-[10px] text-slate-600">-</span>
                             )}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 max-w-[260px]">
+                          <div className="space-y-2">
+                            <div className="text-[10px] uppercase tracking-wider text-gold-400">
+                              {doc.legalInsights?.documentType || 'Not analyzed'}
+                            </div>
+                            <div className="flex flex-wrap gap-1">
+                              {doc.legalInsights?.keyClauses && doc.legalInsights.keyClauses.length > 0 ? (
+                                doc.legalInsights.keyClauses.slice(0, 2).map((clause, index) => (
+                                  <span
+                                    key={`${clause.title}-${index}`}
+                                    className="px-1.5 py-0.5 rounded bg-gold-500/10 border border-gold-500/20 text-[10px] text-gold-400"
+                                  >
+                                    {clause.title}
+                                  </span>
+                                ))
+                              ) : (
+                                <span className="text-[10px] text-slate-600">-</span>
+                              )}
+                            </div>
+                            {doc.legalInsights?.overallSummary ? (
+                              <p className="text-[10px] leading-relaxed text-slate-500">
+                                {doc.legalInsights.overallSummary.length > 120
+                                  ? `${doc.legalInsights.overallSummary.slice(0, 120)}...`
+                                  : doc.legalInsights.overallSummary}
+                              </p>
+                            ) : null}
                           </div>
                         </td>
                         <td className="px-6 py-4 text-slate-400">{formatBytes(doc.fileSize)}</td>

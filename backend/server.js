@@ -1,8 +1,6 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
-const fs = require('fs');
 const connectDB = require('./config/db');
 
 // Import routes
@@ -10,20 +8,7 @@ const authRoutes = require('./routes/authRoutes');
 const documentRoutes = require('./routes/documentRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 
-// Connect to Database
-connectDB();
-
 const app = express();
-
-// Create required base directories
-const uploadsDir = path.join(__dirname, 'uploads');
-const vectorStoreDir = path.join(__dirname, 'vector_store');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
-if (!fs.existsSync(vectorStoreDir)) {
-  fs.mkdirSync(vectorStoreDir, { recursive: true });
-}
 
 // Middlewares
 app.use(cors({
@@ -32,9 +17,6 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Serve files static folder (protected access is through endpoints, but static serve is useful)
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -71,13 +53,20 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-const server = app.listen(PORT, () => {
-  console.log(`Server running in development mode on port ${PORT}`);
+let server;
+
+connectDB().then(() => {
+  server = app.listen(PORT, () => {
+    console.log(`Server running in development mode on port ${PORT}`);
+  });
 });
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err, promise) => {
   console.log(`Error: ${err.message}`);
-  // Close server & exit process
-  server.close(() => process.exit(1));
+  if (server) {
+    server.close(() => process.exit(1));
+  } else {
+    process.exit(1);
+  }
 });

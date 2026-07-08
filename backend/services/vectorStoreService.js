@@ -1,8 +1,4 @@
-const fs = require('fs');
-const path = require('path');
-
-// Base path for vector store
-const VECTOR_STORE_DIR = path.join(__dirname, '..', 'vector_store');
+const Embedding = require('../models/Embedding');
 
 /**
  * Calculates cosine similarity between two vectors.
@@ -29,36 +25,37 @@ const cosineSimilarity = (vecA, vecB) => {
 };
 
 /**
- * Saves embeddings to a local JSON file under vector_store/user_id/document_id.json.
+ * Saves embeddings to MongoDB.
  * @param {string} userId 
  * @param {string} docId 
  * @param {Array<{chunk_id: number, text: string, embedding: Array<number>, pageNumber: string}>} chunksWithEmbeddings 
  */
 const saveEmbeddings = async (userId, docId, chunksWithEmbeddings) => {
-  const userDir = path.join(VECTOR_STORE_DIR, userId.toString());
-  
-  if (!fs.existsSync(userDir)) {
-    fs.mkdirSync(userDir, { recursive: true });
-  }
+  const docs = chunksWithEmbeddings.map((chunk) => ({
+    document: docId,
+    user: userId,
+    chunkId: chunk.chunkId || chunk.chunk_id,
+    text: chunk.text,
+    pageNumber: chunk.pageNumber || 'N/A',
+    embedding: chunk.embedding
+  }));
 
-  const filePath = path.join(userDir, `${docId.toString()}.json`);
-  fs.writeFileSync(filePath, JSON.stringify(chunksWithEmbeddings, null, 2), 'utf-8');
+  if (docs.length > 0) {
+    await Embedding.insertMany(docs);
+  }
 };
 
 /**
- * Deletes local embeddings JSON file for a given document.
+ * Deletes MongoDB embeddings for a given document.
  * @param {string} userId 
  * @param {string} docId 
  */
 const deleteEmbeddings = async (userId, docId) => {
-  const filePath = path.join(VECTOR_STORE_DIR, userId.toString(), `${docId.toString()}.json`);
-  if (fs.existsSync(filePath)) {
-    fs.unlinkSync(filePath);
-  }
+  await Embedding.deleteMany({ user: userId, document: docId });
 };
 
 /**
- * Searches across all JSON embedding files for a specific user and returns the top K most similar chunks.
+ * Searches MongoDB embeddings for a specific user and returns the top K most similar chunks.
  * @param {string} userId 
  * @param {Array<number>} queryEmbedding 
  * @param {Array<string>} [allowedDocIds] - Optional filter for specific documents
@@ -66,41 +63,24 @@ const deleteEmbeddings = async (userId, docId) => {
  * @returns {Promise<Array<{chunk_id: number, text: string, score: number, docId: string, pageNumber: string}>>}
  */
 const searchSimilarity = async (userId, queryEmbedding, allowedDocIds = null, topK = 5) => {
-  const userDir = path.join(VECTOR_STORE_DIR, userId.toString());
   const results = [];
 
-  if (!fs.existsSync(userDir)) {
-    return results;
+  const filter = { user: userId };
+  if (allowedDocIds && allowedDocIds.length > 0) {
+    filter.document = { $in: allowedDocIds };
   }
 
-  const files = fs.readdirSync(userDir).filter(file => file.endsWith('.json'));
+  const chunks = await Embedding.find(filter).select('+embedding').lean();
 
-  for (const file of files) {
-    const docId = path.basename(file, '.json');
-    
-    // Filter if allowedDocIds is provided (to narrow down search to specific documents if desired)
-    if (allowedDocIds && !allowedDocIds.includes(docId)) {
-      continue;
-    }
-
-    const filePath = path.join(userDir, file);
-    try {
-      const content = fs.readFileSync(filePath, 'utf-8');
-      const chunks = JSON.parse(content);
-
-      for (const chunk of chunks) {
-        const score = cosineSimilarity(queryEmbedding, chunk.embedding);
-        results.push({
-          chunk_id: chunk.chunk_id || chunk.chunkId,
-          text: chunk.text,
-          score: score,
-          docId: docId,
-          pageNumber: chunk.pageNumber || 'N/A'
-        });
-      }
-    } catch (error) {
-      console.error(`Error reading or parsing vector store file ${file}:`, error);
-    }
+  for (const chunk of chunks) {
+    const score = cosineSimilarity(queryEmbedding, chunk.embedding);
+    results.push({
+      chunk_id: chunk.chunkId,
+      text: chunk.text,
+      score: score,
+      docId: chunk.document.toString(),
+      pageNumber: chunk.pageNumber || 'N/A'
+    });
   }
 
   // Sort by score descending and return top K

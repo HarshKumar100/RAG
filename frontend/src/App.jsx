@@ -8,7 +8,9 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Documents from './pages/Documents';
+import LegalInsights from './pages/LegalInsights';
 import Chat from './pages/Chat';
+import ImportantDocuments from './pages/ImportantDocuments';
 
 function App() {
   return (
@@ -40,11 +42,31 @@ function App() {
           } 
         />
         <Route 
+          path="/insights" 
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <LegalInsights />
+              </DashboardLayout>
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
           path="/chat" 
           element={
             <ProtectedRoute>
               <DashboardLayout>
                 <Chat />
+              </DashboardLayout>
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/important-documents" 
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <ImportantDocuments />
               </DashboardLayout>
             </ProtectedRoute>
           } 

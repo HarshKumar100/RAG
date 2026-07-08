@@ -1,11 +1,41 @@
-const fs = require('fs');
 const path = require('path');
-const jsonDb = require('../utils/jsonDb');
+const Document = require('../models/Document');
+const Embedding = require('../models/Embedding');
+const Message = require('../models/Message');
+const Conversation = require('../models/Conversation');
 const { processPdf } = require('../services/pdfProcessor');
 const { processDocx } = require('../services/docxProcessor');
 const { processTxt } = require('../services/txtProcessor');
-const { getEmbedding, getBatchEmbeddings } = require('../services/hfService');
+const { getBatchEmbeddings } = require('../services/hfService');
 const { saveEmbeddings, deleteEmbeddings } = require('../services/vectorStoreService');
+const { extractLegalInsights } = require('../services/legalExtractionService');
+
+const CLAUSE_HINT_PATTERNS = {
+  'Terms and Conditions': [/terms and conditions/i, /terms of use/i, /conditions of this agreement/i],
+  Disclaimer: [/disclaimer/i, /no warranty/i, /without liability/i],
+  'Agreement / Contract': [/agreement/i, /contract/i, /this agreement/i],
+  Termination: [/termination/i, /terminate/i, /expiry/i, /end of term/i],
+  Confidentiality: [/confidential/i, /non-disclosure/i, /nda/i],
+  Liability: [/liability/i, /limited liability/i, /indemn/i],
+  Payment: [/payment/i, /fee/i, /invoice/i, /charges?/i],
+  'Governing Law': [/governing law/i, /jurisdiction/i, /venue/i],
+  'Dispute Resolution': [/arbitration/i, /mediation/i, /dispute resolution/i, /litigation/i],
+  'Privacy / Data': [/privacy/i, /data protection/i, /personal data/i, /gdpr/i]
+};
+
+const getClauseRegexes = (title = '') => {
+  const fallback = title
+    .split(/\s|\//)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 2)
+    .map((part) => new RegExp(part, 'i'));
+
+  if (CLAUSE_HINT_PATTERNS[title]) {
+    return [...CLAUSE_HINT_PATTERNS[title], ...fallback];
+  }
+
+  return fallback;
+};
 
 // Batch processing helper using Gemini batch API to respect rate limits
 const batchEmbeddings = async (chunks) => {
@@ -31,7 +61,6 @@ const uploadDocument = async (req, res) => {
 
   const userId = req.user._id;
   const originalName = req.file.originalname;
-  const filePath = req.file.path;
   const fileSize = req.file.size;
   const extension = path.extname(originalName).toLowerCase();
   
@@ -39,11 +68,8 @@ const uploadDocument = async (req, res) => {
 
   try {
     // 1. Duplicate Detection
-    const duplicate = await jsonDb.findOne('documents', { user: userId, originalName: originalName });
+    const duplicate = await Document.findOne({ user: userId, originalName: originalName });
     if (duplicate) {
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
       return res.status(400).json({
         success: false,
         message: `A document named "${originalName}" has already been uploaded. Please delete it first or rename the file.`
@@ -56,28 +82,41 @@ const uploadDocument = async (req, res) => {
 
     if (extension === '.pdf') {
       fileType = 'pdf';
-      const fileBuffer = fs.readFileSync(filePath);
-      rawChunks = await processPdf(fileBuffer);
+      rawChunks = await processPdf(req.file.buffer);
     } else if (extension === '.docx') {
       fileType = 'docx';
-      const fileBuffer = fs.readFileSync(filePath);
-      rawChunks = await processDocx(fileBuffer);
+      rawChunks = await processDocx(req.file.buffer);
     } else if (extension === '.txt') {
       fileType = 'txt';
-      const fileBuffer = fs.readFileSync(filePath);
-      rawChunks = await processTxt(fileBuffer);
+      rawChunks = await processTxt(req.file.buffer);
     } else {
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
       return res.status(400).json({ success: false, message: 'Unsupported file type' });
     }
 
     if (rawChunks.length === 0) {
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
       return res.status(400).json({ success: false, message: 'No readable text found in document.' });
+    }
+
+    const documentText = rawChunks.map((chunk) => chunk.text).join('\n\n');
+
+    let legalInsights = {
+      documentType: 'Unknown',
+      overallSummary: '',
+      keyClauses: [],
+      keyRisks: [],
+      source: 'fallback',
+      extractedAt: new Date().toISOString()
+    };
+
+    try {
+      legalInsights = await extractLegalInsights({
+        originalName,
+        fileType,
+        chunks: rawChunks,
+        text: documentText
+      });
+    } catch (analysisError) {
+      console.warn(`Legal insight extraction failed for ${originalName}: ${analysisError.message}`);
     }
 
     // 2. Parse Tags (if any are sent in req.body)
@@ -90,15 +129,19 @@ const uploadDocument = async (req, res) => {
       }
     }
 
-    // 3. Save Document Metadata in Local JSON DB
-    const doc = await jsonDb.create('documents', {
+    // 3. Save Document and original file bytes in MongoDB
+    const cleanFileName = originalName.replace(/\s+/g, '_');
+    const doc = await Document.create({
       user: userId,
       originalName,
-      filename: req.file.filename,
-      path: filePath,
+      filename: `${Date.now()}_${cleanFileName}`,
+      path: '',
+      mimeType: req.file.mimetype,
+      data: req.file.buffer,
       fileType,
       fileSize,
-      tags
+      tags,
+      legalInsights
     });
     tempCreatedDoc = doc;
 
@@ -106,38 +149,26 @@ const uploadDocument = async (req, res) => {
     console.log(`Generating embeddings for ${rawChunks.length} chunks...`);
     const chunksWithEmbeddings = await batchEmbeddings(rawChunks, 5);
 
-    // 5. Store embeddings locally on disk (vector_store/user_id/document_id.json)
+    // 5. Store embeddings in MongoDB
     await saveEmbeddings(userId, doc._id, chunksWithEmbeddings);
-
-    // 6. Save Chunk metadata in Local JSON DB (embeddings table)
-    const mongoEmbeddings = chunksWithEmbeddings.map(chunk => ({
-      document: doc._id,
-      user: userId,
-      chunkId: chunk.chunkId,
-      text: chunk.text,
-      pageNumber: chunk.pageNumber
-    }));
-    await jsonDb.insertMany('embeddings', mongoEmbeddings);
 
     res.status(201).json({
       success: true,
       message: 'Document uploaded and processed successfully.',
-      data: doc
+      data: doc.toObject({ versionKey: false, transform: (_document, returnedDoc) => {
+        delete returnedDoc.data;
+        return returnedDoc;
+      }})
     });
 
   } catch (error) {
     console.error('Document processing error:', error);
     
-    // Clean up uploaded file if processing failed
-    if (fs.existsSync(filePath)) {
-      try { fs.unlinkSync(filePath); } catch (e) {}
-    }
-    
     // Clean up DB document if created
     if (tempCreatedDoc) {
       try {
-        await jsonDb.findByIdAndDelete('documents', tempCreatedDoc._id);
-        await jsonDb.deleteMany('embeddings', { document: tempCreatedDoc._id });
+        await Document.findByIdAndDelete(tempCreatedDoc._id);
+        await Embedding.deleteMany({ document: tempCreatedDoc._id });
         await deleteEmbeddings(userId, tempCreatedDoc._id);
       } catch (e) {}
     }
@@ -169,7 +200,6 @@ const getDocuments = async (req, res) => {
     }
 
     if (startDate || endDate) {
-      // jsonDb search supports dates checking
       filter.createdAt = {};
       if (startDate) {
         filter.createdAt.$gte = startDate;
@@ -179,17 +209,15 @@ const getDocuments = async (req, res) => {
       }
     }
 
-    const rawDocuments = await jsonDb.find('documents', filter);
-    // Sort descending by date
-    const documents = rawDocuments.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const documents = await Document.find(filter).select('-data').sort({ createdAt: -1 }).lean();
 
     // Compute stats
-    const allUserDocs = await jsonDb.find('documents', { user: userId });
+    const allUserDocs = await Document.find({ user: userId }).select('fileSize').lean();
     const totalDocs = allUserDocs.length;
     const totalSize = allUserDocs.reduce((acc, doc) => acc + doc.fileSize, 0);
 
     // Count chats (conversations)
-    const totalChats = await jsonDb.countDocuments('conversations', { user: userId });
+    const totalChats = await Conversation.countDocuments({ user: userId });
 
     res.status(200).json({
       success: true,
@@ -217,26 +245,16 @@ const deleteDocument = async (req, res) => {
     const docId = req.params.id;
 
     // Find and check ownership
-    const doc = await jsonDb.findOne('documents', { _id: docId, user: userId });
+    const doc = await Document.findOne({ _id: docId, user: userId });
     if (!doc) {
       return res.status(404).json({ success: false, message: 'Document not found or unauthorized' });
     }
 
-    // 1. Remove local file
-    if (fs.existsSync(doc.path)) {
-      fs.unlinkSync(doc.path);
-    }
-
-    // 2. Remove embeddings local json file
+    // 1. Remove embeddings
     await deleteEmbeddings(userId, docId);
 
-    // 3. Remove DB embeddings
-    await jsonDb.deleteMany('embeddings', { document: docId });
-
-    // 4. Remove citations or references in messages
-    // Update matching entries in local messages
-    await jsonDb.updateMany(
-      'messages',
+    // 2. Remove citations or references in messages
+    await Message.updateMany(
       { 'citations.docId': docId },
       {
         $set: { 'citations.$[elem].docName': `${doc.originalName} (Deleted)` }
@@ -246,8 +264,8 @@ const deleteDocument = async (req, res) => {
       }
     );
 
-    // 5. Delete document metadata
-    await jsonDb.findByIdAndDelete('documents', docId);
+    // 3. Delete document metadata and file bytes
+    await Document.findByIdAndDelete(docId);
 
     res.status(200).json({
       success: true,
@@ -260,8 +278,54 @@ const deleteDocument = async (req, res) => {
   }
 };
 
+// @desc    Get full clause evidence for a document
+// @route   GET /api/documents/:id/clause-evidence
+// @access  Private
+const getClauseEvidence = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const docId = req.params.id;
+    const title = (req.query.title || '').trim();
+
+    const doc = await Document.findOne({ _id: docId, user: userId }).select('_id').lean();
+    if (!doc) {
+      return res.status(404).json({ success: false, message: 'Document not found or unauthorized' });
+    }
+
+    const chunks = await Embedding.find({ document: docId, user: userId })
+      .select('text pageNumber chunkId')
+      .sort({ chunkId: 1 })
+      .lean();
+
+    if (!chunks.length) {
+      return res.status(404).json({ success: false, message: 'No evidence chunks found for this document.' });
+    }
+
+    const regexes = getClauseRegexes(title);
+    const matchingChunk = regexes.length
+      ? chunks.find((chunk) => regexes.some((pattern) => pattern.test(chunk.text)))
+      : null;
+
+    const selectedChunk = matchingChunk || chunks[0];
+
+    res.status(200).json({
+      success: true,
+      data: {
+        title,
+        chunkId: selectedChunk.chunkId,
+        pageNumber: selectedChunk.pageNumber || 'N/A',
+        evidence: selectedChunk.text
+      }
+    });
+  } catch (error) {
+    console.error('Error fetching clause evidence:', error);
+    res.status(500).json({ success: false, message: 'Server error fetching clause evidence' });
+  }
+};
+
 module.exports = {
   uploadDocument,
   getDocuments,
-  deleteDocument
+  deleteDocument,
+  getClauseEvidence
 };

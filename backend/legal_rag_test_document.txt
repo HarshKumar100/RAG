@@ -1,0 +1,51 @@
+LEGAL SERVICES AGREEMENT
+
+This Legal Services Agreement ("Agreement") is entered into on January 1, 2026, by and between Alpha Holdings Pvt. Ltd. ("Client") and Vertex Legal Advisors ("Firm").
+
+1. Scope of Services
+The Firm agrees to provide legal advisory services relating to contract review, compliance support, dispute assessment, and document drafting.
+
+2. Terms and Conditions
+The Client shall provide all requested documents and instructions in a timely manner. The Firm will use commercially reasonable efforts to complete the services, but no specific outcome is guaranteed.
+
+3. Confidentiality
+Each party shall keep confidential all non-public information received from the other party in connection with this Agreement. Confidential information may not be disclosed except as required by law or with written consent.
+
+4. Payment
+The Client shall pay all invoices within 15 days of receipt. Late payments may accrue interest at 1.5% per month or the maximum rate permitted by law, whichever is lower.
+
+5. Liability
+To the maximum extent permitted by law, the Firm's total liability arising out of or relating to this Agreement shall not exceed the fees paid by the Client in the three months preceding the claim. The Firm shall not be liable for indirect, incidental, or consequential damages.
+
+6. Disclaimer
+The services are provided on an "as is" basis for advisory purposes. The Firm does not guarantee that any legal strategy will be accepted by a court, regulator, or counterparty.
+
+7. Termination
+Either party may terminate this Agreement by giving 15 days' written notice. The Firm may also suspend services immediately if the Client fails to pay undisputed invoices when due.
+
+8. Dispute Resolution
+Any dispute arising under this Agreement shall first be resolved through good-faith negotiation. If unresolved within 30 days, the dispute shall be referred to arbitration in New Delhi under the Arbitration and Conciliation Act, 1996.
+
+9. Governing Law
+This Agreement shall be governed by and construed in accordance with the laws of India, and the courts at New Delhi shall have jurisdiction subject to the arbitration clause above.
+
+10. Privacy and Data Protection
+The Firm shall process personal data only to the extent necessary to perform the services and shall implement reasonable security measures to protect such data.
+
+11. Assignment
+Neither party may assign this Agreement without the prior written consent of the other party, except to a successor in connection with a merger or sale of substantially all assets.
+
+12. Force Majeure
+Neither party shall be liable for delay or failure to perform caused by events beyond its reasonable control, including natural disasters, war, government restrictions, or internet outages.
+
+13. Notice
+All notices under this Agreement must be in writing and delivered by hand, courier, or email to the addresses last provided by the parties.
+
+14. Entire Agreement
+This Agreement contains the entire understanding between the parties and supersedes all prior discussions or representations.
+
+Signature:
+Client: Alpha Holdings Pvt. Ltd.
+Firm: Vertex Legal Advisors
+
+This document is a test file for RAG and legal clause extraction validation.

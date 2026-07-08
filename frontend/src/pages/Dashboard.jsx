@@ -47,7 +47,7 @@ const Dashboard = () => {
         </div>
         <div className="flex gap-3 shrink-0">
           <Link 
-            to="/documents" 
+            to="/insights" 
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-navy-700 bg-navy-900 text-slate-200 hover:border-gold-500/30 hover:text-gold-400 transition-all duration-200"
           >
             <Plus className="w-4 h-4" />

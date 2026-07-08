@@ -1,16 +1,26 @@
-const fs = require('fs');
-const path = require('path');
+const dns = require('dns');
+const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    const dbDir = path.join(__dirname, '../local_db');
-    if (!fs.existsSync(dbDir)) {
-      fs.mkdirSync(dbDir, { recursive: true });
+    if (process.env.MONGODB_DNS_SERVERS) {
+      dns.setServers(
+        process.env.MONGODB_DNS_SERVERS
+          .split(',')
+          .map((server) => server.trim())
+          .filter(Boolean)
+      );
     }
-    console.log('Local JSON Database Initialised Successfully!');
-    console.log(`Storage location: ${dbDir}`);
+
+    const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+    if (!mongoUri) {
+      throw new Error('MONGO_URI or MONGODB_URI must be set.');
+    }
+
+    const conn = await mongoose.connect(mongoUri);
+    console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
-    console.error('Failed to initialise local JSON database:', error);
+    console.error('Failed to connect to MongoDB:', error);
     process.exit(1);
   }
 };

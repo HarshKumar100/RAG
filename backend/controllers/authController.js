@@ -1,6 +1,5 @@
-const jsonDb = require('../utils/jsonDb');
 const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
+const User = require('../models/User');
 
 // Generate JWT helper
 const generateToken = (id) => {
@@ -22,21 +21,15 @@ const registerUser = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Please enter all fields' });
     }
 
-    // Check if user exists in local JSON database
-    const userExists = await jsonDb.findOne('users', { email: email.toLowerCase() });
+    const userExists = await User.findOne({ email: email.toLowerCase() });
     if (userExists) {
       return res.status(400).json({ success: false, message: 'User already exists with this email' });
     }
 
-    // Hash password manually
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
-
-    // Create user in local JSON database
-    const user = await jsonDb.create('users', {
+    const user = await User.create({
       name,
       email: email.toLowerCase(),
-      password: hashedPassword
+      password
     });
 
     if (user) {
@@ -67,15 +60,12 @@ const loginUser = async (req, res) => {
 
     // Handle Local Counsel Mode Bypass
     if (email === 'counsel@local.firm' && password === 'localmode') {
-      // Find or create default counselor account
-      let localUser = await jsonDb.findOne('users', { email: 'counsel@local.firm' });
+      let localUser = await User.findOne({ email: 'counsel@local.firm' }).select('+password');
       if (!localUser) {
-        const salt = await bcrypt.genSalt(10);
-        const hash = await bcrypt.hash('localmode', salt);
-        localUser = await jsonDb.create('users', {
+        localUser = await User.create({
           name: 'Local Counsel',
           email: 'counsel@local.firm',
-          password: hash
+          password: 'localmode'
         });
       }
       return res.status(200).json({
@@ -94,8 +84,8 @@ const loginUser = async (req, res) => {
     }
 
     // Find user
-    const user = await jsonDb.findOne('users', { email: email.toLowerCase() });
-    if (user && (await bcrypt.compare(password, user.password))) {
+    const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
+    if (user && (await user.matchPassword(password))) {
       res.status(200).json({
         success: true,
         data: {
